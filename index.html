@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ghar Design Co.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --beige:      #f2ebe0;
+      --beige-mid:  #e4d9c8;
+      --beige-dark: #c8b89e;
+      --linen:      #f8f4ee;
+      --brown:      #2e2318;
+      --brown-mid:  #5a3e28;
+      --muted:      #8a7560;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--linen);
+      color: var(--brown);
+      line-height: 1;
+      overflow-x: hidden;
+    }
+
+    /* Nav */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.6rem 5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(248, 244, 238, 0.94);
+      backdrop-filter: blur(12px);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brown);
+      text-decoration: none;
+    }
+    .nav-right {
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+    }
+    .nav-link {
+      font-size: 0.7rem;
+      font-weight: 300;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--brown); }
+    .nav-cta {
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brown);
+      text-decoration: none;
+      border-bottom: 1px solid var(--brown);
+      padding-bottom: 1px;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      padding-top: 5rem;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 4rem 6rem 5rem;
+      gap: 2.4rem;
+    }
+    .hero-tag {
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--brown);
+    }
+    .hero h1 em { font-style: italic; color: var(--brown-mid); }
+    .hero-desc {
+      font-size: 0.88rem;
+      line-height: 1.9;
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 360px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    .btn-primary {
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--linen);
+      background: var(--brown);
+      text-decoration: none;
+      padding: 0.9rem 2rem;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--brown-mid); }
+    .btn-ghost {
+      font-size: 0.7rem;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid var(--beige-dark);
+      padding-bottom: 1px;
+      transition: color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--brown); }
+
+    .hero-right {
+      height: 100vh;
+      display: grid;
+      grid-template-rows: 3fr 2fr;
+      gap: 4px;
+      padding: 5.5rem 4px 4px 4px;
+      background: var(--beige-mid);
+    }
+    .hero-img {
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-img img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .hero-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+    .hero-bottom-fill {
+      background: var(--beige);
+    }
+
+    /* Divider */
+    .divider {
+      padding: 5rem 5rem;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .divider p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--brown);
+    }
+    .divider-line {
+      width: 40px;
+      height: 1px;
+      background: var(--beige-dark);
+      margin: 2.4rem auto;
+    }
+
+    /* Services */
+    .services {
+      background: var(--beige);
+      padding: 7rem 5rem;
+    }
+    .services-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 0.62rem;
+      font-weight: 300;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3.5rem;
+    }
+    .services-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4rem;
+    }
+    .service-item {}
+    .service-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.8rem;
+      color: var(--beige-dark);
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+    .service-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--brown);
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+    .service-desc {
+      font-size: 0.8rem;
+      line-height: 1.9;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    /* Feature photo */
+    .feature-photo {
+      height: 70vh;
+      overflow: hidden;
+      position: relative;
+    }
+    .feature-photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    /* About */
+    .about {
+      padding: 8rem 5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8rem;
+      align-items: center;
+    }
+    .about-photos {
+      position: relative;
+    }
+    .about-photo-main {
+      width: 100%;
+      aspect-ratio: 4/5;
+      overflow: hidden;
+      position: relative;
+    }
+    .about-photo-main img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .about-photo-accent {
+      position: absolute;
+      bottom: -3rem;
+      right: -3rem;
+      width: 52%;
+      aspect-ratio: 1;
+      overflow: hidden;
+      border: 5px solid var(--linen);
+    }
+    .about-photo-accent img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .about-text {}
+    .about-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--brown);
+      margin-bottom: 2rem;
+    }
+    .about-text p {
+      font-size: 0.86rem;
+      line-height: 1.95;
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 1.2rem;
+    }
+    .about-text p:last-of-type { margin-bottom: 2.4rem; }
+
+    /* Channel */
+    .channel {
+      background: var(--beige);
+      padding: 7rem 5rem;
+    }
+    .channel-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7rem;
+      align-items: start;
+    }
+    .channel-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--brown);
+      margin-bottom: 1.6rem;
+    }
+    .channel-text p {
+      font-size: 0.84rem;
+      line-height: 1.9;
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 2rem;
+    }
+    .ep-list { list-style: none; }
+    .ep-item {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--beige-mid);
+      cursor: default;
+    }
+    .ep-item:first-child { border-top: 1px solid var(--beige-mid); }
+    .ep-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.75rem;
+      color: var(--beige-dark);
+      flex-shrink: 0;
+      min-width: 1.4rem;
+    }
+    .ep-title {
+      font-size: 0.78rem;
+      font-weight: 300;
+      color: var(--brown);
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    /* Contact */
+    .contact {
+      padding: 8rem 5rem;
+      text-align: center;
+    }
+    .contact-inner {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .contact h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--brown);
+      margin-bottom: 1.4rem;
+    }
+    .contact p {
+      font-size: 0.86rem;
+      line-height: 1.9;
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 2.4rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--beige);
+      border-top: 1px solid var(--beige-mid);
+      padding: 2rem 5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .footer-copy {
+      font-size: 0.66rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      color: var(--beige-dark);
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-right { gap: 1.5rem; }
+      .nav-link { display: none; }
+      .hero { grid-template-columns: 1fr; padding-top: 4.5rem; }
+      .hero-left { padding: 3rem 1.5rem 2rem; order: 2; }
+      .hero-right { height: 55vw; grid-template-rows: 1fr; order: 1; padding: 0; }
+      .hero-bottom { display: none; }
+      .divider { padding: 4rem 2rem; }
+      .services { padding: 5rem 1.5rem; }
+      .services-list { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about { padding: 5rem 1.5rem; grid-template-columns: 1fr; gap: 4rem; }
+      .about-photo-accent { right: -1rem; bottom: -1.5rem; }
+      .channel { padding: 5rem 1.5rem; }
+      .channel-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .contact { padding: 5rem 1.5rem; }
+      footer { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-logo">Ghar Design Co.</a>
+    <div class="nav-right">
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#channel" class="nav-link">Channel</a>
+      <a href="#contact" class="nav-cta">Work with us</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section>
+    <div class="hero">
+      <div class="hero-left">
+        <div class="hero-tag">Nepali Interior Design</div>
+        <h1>Your home,<br/><em>beautifully</em><br/>considered.</h1>
+        <p class="hero-desc">Ghar Design Co. brings thoughtful, intentional interiors to Nepali homes. Whether you are furnishing a flat in Kathmandu or building from the ground up.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">Start a project</a>
+          <a href="#channel" class="btn-ghost">Watch the channel</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-img">
+          <img src="img_living.jpg" alt="Nepali interior living room"/>
+        </div>
+        <div class="hero-bottom">
+          <div class="hero-bottom-fill"></div>
+          <div class="hero-img">
+            <img src="img_dining.jpg" alt="Nepali interior dining"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote -->
+  <div class="divider">
+    <div class="divider-line"></div>
+    <p>"A home should feel like the best version of the people who live in it."</p>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="services">
+      <div class="services-inner">
+        <div class="section-label">What we offer</div>
+        <div class="services-list">
+          <div class="service-item">
+            <span class="service-num">01</span>
+            <div class="service-name">Full Interior Design</div>
+            <p class="service-desc">End-to-end design for new homes and apartments. Space planning, material selection, furniture sourcing, and final styling. We handle the vision and the details.</p>
+          </div>
+          <div class="service-item">
+            <span class="service-num">02</span>
+            <div class="service-name">Room Refresh</div>
+            <p class="service-desc">Transform a single room without a full renovation. Perfect for living rooms, bedrooms, or kitchens that need a new direction without starting over.</p>
+          </div>
+          <div class="service-item">
+            <span class="service-num">03</span>
+            <div class="service-name">NRN Remote Design</div>
+            <p class="service-desc">Designing your Nepal home from abroad. We work with you remotely on vision and planning, then coordinate locally with contractors and vendors on your behalf.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature photo -->
+  <div class="feature-photo">
+    <img src="img_living.jpg" alt="Interior detail"/>
+  </div>
+
+  <!-- About -->
+  <section id="about">
+    <div class="about">
+      <div class="about-photos">
+        <div class="about-photo-main">
+          <img src="img_dining.jpg" alt="Interior space"/>
+        </div>
+        <div class="about-photo-accent">
+          <img src="img_living.jpg" alt="Interior detail"/>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="section-label">The story</div>
+        <h2>Design rooted<br/>in where we<br/>come from.</h2>
+        <p>Ghar Design Co. was born from a simple belief: that Nepali homes deserve beautiful, intentional design, and that great design should be accessible, not exclusive.</p>
+        <p>We bring professional interior design expertise to Nepali homes, with a deep understanding of local materials, vendors, budgets, and the way Nepali families actually live.</p>
+        <p>Whether you are in Kathmandu or calling from abroad, we speak your language and understand your home.</p>
+        <a href="#contact" class="btn-primary">Start a conversation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Channel -->
+  <section id="channel">
+    <div class="channel">
+      <div class="channel-inner">
+        <div class="channel-text">
+          <div class="section-label">YouTube Channel</div>
+          <h2>Design education,<br/>in Nepali.</h2>
+          <p>Where to source materials in Kathmandu, how to make small spaces feel larger, what good design actually costs. No gatekeeping. No jargon. Just honest, practical design knowledge.</p>
+          <a href="#" class="btn-primary">Subscribe on YouTube</a>
+        </div>
+        <ul class="ep-list">
+          <li class="ep-item"><span class="ep-num">01</span><span class="ep-title">How to make a small Kathmandu apartment feel twice as large</span></li>
+          <li class="ep-item"><span class="ep-num">02</span><span class="ep-title">Where to buy tiles, furniture, and lighting in Kathmandu, and what to pay</span></li>
+          <li class="ep-item"><span class="ep-num">03</span><span class="ep-title">Color theory explained for Nepali homes</span></li>
+          <li class="ep-item"><span class="ep-num">04</span><span class="ep-title">How to work with local contractors without getting overcharged</span></li>
+          <li class="ep-item"><span class="ep-num">05</span><span class="ep-title">Designing your Nepal home from abroad: what works, what doesn't</span></li>
+          <li class="ep-item"><span class="ep-num">06</span><span class="ep-title">Modern vs. traditional Nepali aesthetic: finding your style</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="contact">
+      <div class="contact-inner">
+        <div class="section-label">Let's work together</div>
+        <h2>Ready to transform your home?</h2>
+        <p>Tell us about your space and what you are hoping to create.</p>
+        <a href="mailto:hello@ghardesignco.com" class="btn-primary">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">Ghar Design Co.</div>
+    <div class="footer-copy">Interiors &middot; Nepal</div>
+  </footer>
+
+</body>
+</html>
